@@ -1,0 +1,12 @@
+{
+  "name": "cloud-library",
+  "version": "1.0.0",
+  "description": "Electronic library cloud project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}
