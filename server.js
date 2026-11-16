@@ -1,7 +1,26 @@
-
+require('dotenv').config();
 const express = require('express');
+const { Pool } = require('pg');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+// Журналирование HTTP-запросов
+app.use((req, res, next) => {
+    console.log(
+        new Date().toISOString(),
+        req.method,
+        req.url
+    );
+
+    next();
+});
+// Подключение к PostgreSQL
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false }
+});
 
 app.get('/', (req, res) => {
     res.send(`<!DOCTYPE html>
@@ -241,7 +260,7 @@ const genre = document.getElementById('genre');
 
 async function loadBooks() {
     try {
-        const response = await fetch('/books');
+       const response = await fetch('/api/books');
 
         if (!response.ok) {
             throw new Error('Ошибка загрузки');
@@ -353,46 +372,163 @@ app.get('/info', (req, res) => {
     });
 });
 
-app.get('/books', (req, res) => {
-    res.json([
-        {
-            id: 1,
-            title: 'Абай жолы',
-            author: 'Мухтар Ауэзов',
-            year: 1942,
-            genre: 'Роман'
-        },
-        {
-            id: 2,
-            title: 'Көшпенділер',
-            author: 'Ильяс Есенберлин',
-            year: 1969,
-            genre: 'Исторический роман'
-        },
-        {
-            id: 3,
-            title: 'Менің атым Қожа',
-            author: 'Бердибек Сокпакбаев',
-            year: 1957,
-            genre: 'Повесть'
-        },
-        {
-            id: 4,
-            title: 'Қара сөздер',
-            author: 'Абай Кунанбаев',
-            year: 1890,
-            genre: 'Философская проза'
-        },
-        {
-            id: 5,
-            title: 'Ақбілек',
-            author: 'Жусипбек Аймауытов',
-            year: 1927,
-            genre: 'Роман'
-        }
-    ]);
+
+// Создание таблицы и добавление начальных книг
+async function initDatabase() {
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS books (
+            id SERIAL PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            author VARCHAR(255) NOT NULL,
+            year INTEGER,
+            genre VARCHAR(100)
+        )
+    `);
+
+    const result = await pool.query(
+        'SELECT COUNT(*) FROM books'
+    );
+
+    if (Number(result.rows[0].count) === 0) {
+        await pool.query(`
+            INSERT INTO books (title, author, year, genre)
+            VALUES
+            ('Абай жолы', 'Мухтар Ауэзов', 1942, 'Роман'),
+            ('Көшпенділер', 'Ильяс Есенберлин', 1969, 'Исторический роман'),
+            ('Менің атым Қожа', 'Бердибек Сокпакбаев', 1957, 'Повесть'),
+            ('Қара сөздер', 'Абай Кунанбаев', 1890, 'Философская проза'),
+            ('Ақбілек', 'Жусипбек Аймауытов', 1927, 'Роман')
+        `);
+    }
+}
+
+// GET: все книги
+app.get('/api/books', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT * FROM books ORDER BY id'
+        );
+        res.json(result.rows);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
-app.listen(PORT, () => {
-    console.log('Server started on port ' + PORT);
+// Старый адрес для совместимости
+app.get('/books', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT * FROM books ORDER BY id'
+        );
+        res.json(result.rows);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
+
+// GET: одна книга по ID
+app.get('/api/books/:id', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT * FROM books WHERE id = $1',
+            [req.params.id]
+        );
+
+        res.json(result.rows[0] || null);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// POST: добавление новой книги
+app.post('/api/books', async (req, res) => {
+    try {
+        const { title, author, year, genre } = req.body;
+
+        if (!title || !author) {
+            return res.status(400).json({
+                error: 'Укажите название и автора книги'
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO books (title, author, year, genre)
+             VALUES ($1, $2, $3, $4)
+             RETURNING *`,
+            [title, author, year || null, genre || null]
+        );
+
+        res.status(201).json(result.rows[0]);
+
+    } catch (error) {
+    console.error('Error creating book:', error.message);
+
+    res.status(500).json({
+        error: 'Internal server error'
+    });
+}
+});
+
+// Проверка подключения к базе
+app.get('/db-status', async (req, res) => {
+    try {
+        await pool.query('SELECT NOW()');
+        res.json({ status: 'Database connected' });
+    } catch (error) {
+        res.status(500).json({
+            status: 'Database connection failed'
+        });
+    }
+});
+
+// Health-check: проверка работы приложения
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        status: 'ok',
+        time: new Date().toISOString()
+    });
+});
+
+// Health-check: проверка подключения к базе данных
+app.get('/health/db', async (req, res) => {
+    try {
+        await pool.query('SELECT 1');
+
+        res.status(200).json({
+            status: 'ok',
+            database: 'connected'
+        });
+    } catch (error) {
+        console.error('Health check database error:', error.message);
+
+        res.status(503).json({
+            status: 'degraded',
+            database: 'unavailable'
+        });
+    }
+});
+
+// Обработка несуществующих маршрутов
+app.use((req, res) => {
+    res.status(404).json({
+        error: 'Resource not found',
+        path: req.originalUrl
+    });
+});
+async function startServer() {
+    try {
+        await initDatabase();
+
+        console.log('Database initialized successfully');
+
+        app.listen(PORT, () => {
+            console.log('Server started on port ' + PORT);
+        });
+
+    } catch (error) {
+        console.error('Database error:', error);
+        process.exit(1);
+    }
+}
+
+startServer();
