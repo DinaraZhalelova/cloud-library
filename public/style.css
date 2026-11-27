@@ -1,0 +1,377 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #26324b;
+    line-height: 1.6;
+}
+
+/* Шапка */
+
+.header {
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 38px;
+}
+
+.logo h1 {
+    font-size: 21px;
+    color: #263b70;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #8992a8;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475574;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #7057db;
+}
+
+/* Основной контейнер */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 25px;
+}
+
+/* Приветственный блок */
+
+.welcome {
+    background: linear-gradient(120deg, #263b70, #7259d9);
+    color: white;
+    border-radius: 22px;
+    padding: 65px 55px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 310px;
+    overflow: hidden;
+}
+
+.welcome-label,
+.section-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-label {
+    color: #d9d2ff;
+}
+
+.welcome h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.welcome p {
+    color: #e3e5ff;
+    max-width: 470px;
+    margin-bottom: 28px;
+}
+
+.welcome-icon {
+    font-size: 125px;
+}
+
+.main-button {
+    display: inline-block;
+    background: white;
+    color: #5143a8;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #e8e4ff;
+    transform: translateY(-2px);
+}
+
+/* Каталог */
+
+.catalog-section {
+    padding: 65px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2,
+.form-section h2 {
+    font-size: 29px;
+    color: #263b70;
+}
+
+.section-label {
+    color: #7863d5;
+}
+
+/* Поиск и фильтр */
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce1ec;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #7863d5;
+    box-shadow: 0 0 0 3px rgba(120,99,213,0.1);
+}
+
+.controls button,
+#submitBtn {
+    background: #6654c7;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.controls button:hover,
+#submitBtn:hover {
+    background: #5140a9;
+}
+
+.status {
+    text-align: center;
+    padding: 20px;
+    color: #7c8499;
+}
+
+/* Карточки книг */
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 5px 20px rgba(30,45,90,0.06);
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30,45,90,0.12);
+}
+
+.book-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.book-card h3 {
+    color: #263b70;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.book-card p {
+    color: #778198;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.book-card button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    margin: 12px 5px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.edit-btn {
+    background: #e9e5ff;
+    color: #5e4cbb;
+}
+
+.delete-btn {
+    background: #ffe7e7;
+    color: #c44c4c;
+}
+
+/* Форма */
+
+.form-section {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(30,45,90,0.05);
+    margin-bottom: 50px;
+}
+
+.form-section > p {
+    color: #8992a8;
+    margin: 8px 0 25px;
+}
+
+#bookForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+#submitBtn,
+#cancelEdit {
+    min-height: 45px;
+}
+
+#cancelEdit {
+    background: #e9eaf0;
+    color: #475574;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.form-message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Подвал */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #263b70;
+    color: white;
+    font-size: 13px;
+}
+
+footer p + p {
+    color: #c5c9df;
+    margin-top: 5px;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 700px) {
+    .header-content {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .welcome {
+        padding: 35px 25px;
+    }
+
+    .welcome h2 {
+        font-size: 29px;
+    }
+
+    .welcome-icon {
+        font-size: 65px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    #bookForm {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        padding: 25px 18px;
+    }
+
+    .section-heading {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .welcome-icon {
+        display: none;
+    }
+
+    .logo h1 {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+}

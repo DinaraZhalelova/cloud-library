@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электронная библиотека</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <div>
+                    <h1>Электронная библиотека</h1>
+                    <p>Мир знаний и интересных книг</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#home">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#add-book">Добавить книгу</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome" id="home">
+            <div class="welcome-text">
+                <span class="welcome-label">ВАША БИБЛИОТЕКА</span>
+                <h2>Откройте мир<br>интересных книг</h2>
+                <p>
+                    Находите любимые произведения,
+                    знакомьтесь с авторами и пополняйте
+                    свою электронную библиотеку.
+                </p>
+                <a href="#catalog" class="main-button">
+                    Перейти к каталогу
+                </a>
+            </div>
+
+            <div class="welcome-icon">📖</div>
+        </section>
+
+        <section class="catalog-section" id="catalog">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">НАША КОЛЛЕКЦИЯ</span>
+                    <h2>Каталог книг</h2>
+                </div>
+                <span id="count">Загрузка...</span>
+            </div>
+
+            <div class="controls">
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="🔍 Поиск по названию или автору..."
+                >
+
+                <select id="genre">
+                    <option value="">Все жанры</option>
+                </select>
+
+                <button id="refreshBtn" type="button">
+                    Обновить
+                </button>
+            </div>
+
+            <div id="status" class="status">
+                Загрузка книг...
+            </div>
+
+            <div class="books" id="books"></div>
+
+        </section>
+
+        <section class="form-section" id="add-book">
+            <span class="section-label">УПРАВЛЕНИЕ КАТАЛОГОМ</span>
+            <h2>Добавить новую книгу</h2>
+            <p>Заполните информацию о произведении.</p>
+
+            <form id="bookForm">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Название книги"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="author"
+                    placeholder="Автор книги"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="year"
+                    placeholder="Год издания"
+                    min="1"
+                    max="2100"
+                >
+
+                <input
+                    type="text"
+                    id="bookGenre"
+                    placeholder="Жанр книги"
+                >
+
+                <button type="submit" id="submitBtn">
+                    Добавить книгу
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Отменить редактирование
+                </button>
+
+            </form>
+
+            <div id="formMessage" class="form-message"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>📚 Электронная библиотека © 2026</p>
+        <p>Облачная информационная система</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

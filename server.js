@@ -7,6 +7,8 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 // Журналирование HTTP-запросов
+// Подключение статических файлов сайта
+app.use(express.static('public'));
 app.use((req, res, next) => {
     console.log(
         new Date().toISOString(),
